@@ -34,8 +34,19 @@ clear it with `xattr -d com.apple.quarantine supergit`.
 The installer puts the plugin in place. Then in KiCad:
 
 1. **Preferences > Preferences > Plugins**: tick **Enable IPC API server**.
-2. Restart the PCB editor. Five buttons appear on its toolbar: **Commit**, **Check**,
-   **What changed**, **Sync** and **History** (a timeline of every version of the board).
+2. Restart the PCB editor. Six buttons appear on its toolbar:
+
+| Button | What it does |
+|---|---|
+| **Commit** | Saves a version of the whole project (board, schematic, everything in the folder) with a message. The first time, it offers to start a repository. |
+| **Check** | Looks for shorts, unconnected track ends and duplicate references, and runs KiCad's DRC on the board and ERC on the schematic. Tracks with problems are selected. |
+| **What changed** | Lists what changed since the last commit, part by part, and opens a picture of it. |
+| **Sync** | Pulls your team's changes, then pushes yours. |
+| **History** | A timeline of every committed version: drag along it to see the board as it was. Your work is put back when you close it. |
+| **Terminal** | A small window for typing supergit commands, run in the project's folder (see below). |
+
+From KiCad 11 the same buttons are in the schematic editor too. KiCad 10 lets plugins add buttons
+only to the PCB editor, but Commit includes the schematic and Check runs ERC on it.
 
 The plugin is also in KiCad's Plugin and Content Manager format. To install and update it from
 there instead: **Plugin and Content Manager > Manage...**, add the repository
@@ -66,31 +77,111 @@ codex plugin add supergit@supergit
 
 Then ask, for example: "what changed in this board since the last commit?"
 
-## First steps
+## Using supergit in a terminal
+
+**Open a terminal.** macOS: press Cmd+Space, type *Terminal*, press Enter. Windows: Start menu,
+*PowerShell*. Linux: your terminal app. Check supergit is there:
 
 ```
-cd my-board                 # a KiCad project folder
-supergit init
-supergit commit -m "first version"
-supergit diff               # after editing: what changed, part by part
-supergit log
+supergit --version
 ```
 
-With an account on app.supergit.io, the same commands as GitHub's `gh`:
+If it says `command not found`, the folder it was installed in is not on your PATH. On macOS and
+Linux, run this once, then open a new terminal:
 
 ```
-supergit login https://app.supergit.io
-supergit repo create my-board      # becomes this folder's origin; then supergit push
-supergit repo list / view / fork
-supergit issue create -t "C1 overlaps R15" / list / view 3 / comment 3 -b "..." / close 3
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc     # bash: ~/.bashrc
 ```
 
-In KiCad, `supergit kicad-plugin` adds Commit, Check, What changed, Sync, History and Terminal buttons to
-the PCB editor, and from KiCad 11 to the schematic editor too (KiCad 10 allows plugin buttons only in the
-PCB editor). Check runs KiCad's DRC on the board and its ERC on the schematic; Terminal is a window to type
-these commands in, run in the board's folder.
+**Go to your project.** Every command works on the project folder you are in. `cd` moves you there,
+`ls` (Windows: `dir`) shows what is in it:
 
-`supergit --help` lists every command.
+```
+cd ~/Documents/my-board
+```
+
+### Every day
+
+```
+supergit status                    # which files changed since the last commit
+supergit diff                      # what changed: parts moved, nets renamed, tracks added
+supergit check board.kicad_pcb     # shorts, open track ends, KiCad's DRC (ERC for a .kicad_sch)
+supergit commit -m "Move C1 closer to U3"
+supergit log                       # every version, newest first
+supergit show <commit> board.kicad_pcb > old.kicad_pcb    # an old version, as a file
+```
+
+A commit takes every file in the folder except KiCad's own lock, backup and cache files.
+
+### With a team
+
+```
+supergit login https://app.supergit.io      # once per computer: approve in the browser
+supergit repo create my-board               # a new repository on the website, set as origin
+supergit push                               # send your commits
+supergit clone https://app.supergit.io/ana/my-board    # someone's repository, into ./my-board
+supergit pull                               # their changes, merged into yours
+```
+
+- **Branches** try an idea without touching the main design: `supergit branch try-usb-c`,
+  `supergit switch try-usb-c`, and later, from `main`, `supergit merge try-usb-c`. A merge that
+  would break a connection stops and lists the conflicts instead.
+- **Locks** stop two people editing the same board at once: `supergit lock board.kicad_pcb`,
+  `supergit locks`, `supergit unlock board.kicad_pcb`.
+- **Tags** name a version, e.g. the one sent to the fab: `supergit tag rev-A`.
+- **Issues** like GitHub's: `supergit issue create -t "C1 overlaps R15"`, `supergit issue list`,
+  `supergit issue comment 3 -b "Fixed in rev-B"`, `supergit issue close 3`.
+
+### Accounts
+
+supergit remembers one account per server. `supergit whoami` shows which. To use another, sign out
+of the website in your browser, sign in there as the other account, then run
+`supergit login https://app.supergit.io` again.
+
+### Someone else's repository
+
+You can read any public repository, but only its owner and their collaborators can push to it. To
+change it, fork it into your account and push there:
+
+```
+supergit repo fork                                       # prints your copy's address
+supergit remote mine https://app.supergit.io/you/my-board    # on one line
+supergit push mine
+```
+
+Or ask the owner to add you under the repository's **Settings > Collaborators**.
+
+### The Terminal button in KiCad
+
+It runs supergit commands only, without typing `supergit` first: `status`, `log`, `pull`, `push`,
+`issue list`. It always works in the open project's folder, and it saves the board before each
+command and reloads it if a pull or switch changed it. For anything else (`cd`, copying files,
+`git`), use your computer's terminal. Do not `clone` from it: the copy would land inside your project.
+
+### When something goes wrong
+
+| Message | What to do |
+|---|---|
+| `command not found: supergit` | Add its folder to your PATH (above), or run the installer again. |
+| `this account may not write to that repository` | You are signed in as someone who cannot push there: `supergit whoami`, then fork it or ask to be a collaborator. |
+| `sign in first` | `supergit login https://app.supergit.io` |
+| push refused, not a fast-forward | Someone pushed first: `supergit pull`, then `supergit push`. |
+| merge stopped with conflicts | Nothing was changed. Each conflict names the part or net; fix it in KiCad, commit, merge again. |
+| the 3D view shows the board without parts | The parts' 3D models are not in the repository: commit the project's model folder (often `lib/3d-models`) too. |
+
+`supergit --help` lists every command, and `supergit <command> --help` explains one.
+
+## On the website
+
+[app.supergit.io](https://app.supergit.io) shows every repository like GitHub, but for boards: the
+board, schematic and 3D view of each file at any version, a picture of what each commit changed,
+design checks with every problem marked, reviews, issues and releases. Repositories are public or
+private (only you and your collaborators); change it under **Settings**.
+
+## Feedback
+
+This is a beta. Report anything that is wrong, confusing or slow in [Issues](../../issues): what
+you did, what you expected, what happened, and `supergit --version`. A screenshot helps.
 
 ## Licence
 
