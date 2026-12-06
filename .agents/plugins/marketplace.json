@@ -1,0 +1,12 @@
+{
+  "name": "supergit",
+  "interface": { "displayName": "supergit" },
+  "plugins": [
+    {
+      "name": "supergit",
+      "source": { "source": "local", "path": "./plugins/supergit" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_USE" },
+      "category": "Coding"
+    }
+  ]
+}

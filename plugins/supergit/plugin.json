@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "supergit",
+  "version": "0.1.0",
+  "description": "Version control for PCB designs: commit, diff, check, merge and review KiCad, EasyEDA and Altium boards by part, net and track.",
+  "author": {
+    "name": "supergit",
+    "url": "https://supergit.io"
+  },
+  "homepage": "https://supergit.io",
+  "repository": "https://github.com/AbnormalPilot/supergit-releases",
+  "license": "MIT OR Apache-2.0",
+  "keywords": [
+    "pcb",
+    "kicad",
+    "easyeda",
+    "altium",
+    "version-control",
+    "hardware"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup/SKILL.md",
+      "interface": {
+        "displayName": "supergit",
+        "shortDescription": "Git for circuit boards",
+        "longDescription": "Commit, diff, check and merge PCB designs by part, net and track, and review board changes hosted on app.supergit.io.",
+        "developerName": "supergit",
+        "category": "Coding",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://supergit.io",
+        "defaultPrompt": [
+          "Use supergit to show what changed in this board since the last commit.",
+          "Use supergit to review the open design review on app.supergit.io."
+        ],
+        "brandColor": "#F86111",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

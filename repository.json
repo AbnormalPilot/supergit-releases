@@ -1,0 +1,16 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v1#/definitions/Repository",
+  "name": "supergit",
+  "maintainer": {
+    "name": "supergit",
+    "contact": {
+      "web": "https://github.com/AbnormalPilot/supergit-releases"
+    }
+  },
+  "packages": {
+    "url": "https://raw.githubusercontent.com/AbnormalPilot/supergit-releases/main/packages.json",
+    "sha256": "f770f8330e34d07a730b6d96181355a40dcad0157eb637a00849a8281b12c86e",
+    "update_timestamp": 1796541718,
+    "update_time_utc": "2026-12-06 07:21:58"
+  }
+}

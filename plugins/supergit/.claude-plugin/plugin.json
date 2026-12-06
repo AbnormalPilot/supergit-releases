@@ -1,0 +1,27 @@
+{
+  "name": "supergit",
+  "displayName": "supergit",
+  "version": "0.1.0",
+  "description": "Version control for PCB designs: commit, diff, check, merge and review KiCad, EasyEDA and Altium boards by part, net and track.",
+  "author": {
+    "name": "supergit",
+    "url": "https://supergit.io"
+  },
+  "homepage": "https://supergit.io",
+  "repository": "https://github.com/AbnormalPilot/supergit-releases",
+  "license": "MIT OR Apache-2.0",
+  "keywords": [
+    "pcb",
+    "kicad",
+    "easyeda",
+    "altium",
+    "version-control",
+    "hardware"
+  ],
+  "icon": "./assets/icon.png",
+  "network": {
+    "hosts": [
+      "app.supergit.io"
+    ]
+  }
+}

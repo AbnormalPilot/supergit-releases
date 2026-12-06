@@ -1,0 +1,13 @@
+{
+  "name": "supergit",
+  "owner": { "name": "supergit", "url": "https://supergit.io" },
+  "description": "Official supergit plugins: version control for PCB designs.",
+  "plugins": [
+    {
+      "name": "supergit",
+      "source": "./plugins/supergit",
+      "description": "Commit, diff, check, merge and review KiCad, EasyEDA and Altium boards by part, net and track.",
+      "category": "development"
+    }
+  ]
+}

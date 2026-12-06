@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "supergit": { "command": "supergit", "args": ["mcp"] },
+    "supergit-cloud": { "type": "http", "url": "https://app.supergit.io/mcp" }
+  }
+}
