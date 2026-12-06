@@ -80,24 +80,34 @@ Then ask, for example: "what changed in this board since the last commit?"
 ## Using supergit in a terminal
 
 **Open a terminal.** macOS: press Cmd+Space, type *Terminal*, press Enter. Windows: Start menu,
-*PowerShell*. Linux: your terminal app. Check supergit is there:
+*PowerShell*. Linux: Ctrl+Alt+T, or your terminal app. Check supergit is there:
 
 ```
 supergit --version
 ```
 
-If it says `command not found`, the folder it was installed in is not on your PATH. On macOS and
-Linux, run this once, then open a new terminal:
+If it says `command not found` (Windows: "not recognized"), the folder it was installed in is not on
+your PATH. Run the line for your computer once, then open a new terminal window:
 
 ```
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc     # bash: ~/.bashrc
+# macOS (zsh)
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+
+# Linux (bash)
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+
+# Windows (PowerShell): the installer does this itself; first just open a new PowerShell window
+$dir = "$env:LOCALAPPDATA\Programs\supergit"
+$p = [Environment]::GetEnvironmentVariable('Path', 'User')
+[Environment]::SetEnvironmentVariable('Path', "$p;$dir", 'User')
 ```
 
 **Go to your project.** Every command works on the project folder you are in. `cd` moves you there,
-`ls` (Windows: `dir`) shows what is in it:
+`ls` shows what is in it (in PowerShell too):
 
 ```
-cd ~/Documents/my-board
+cd ~/Documents/my-board                     # macOS and Linux
+cd $HOME\Documents\my-board                 # Windows PowerShell
 ```
 
 ### Every day
@@ -112,6 +122,9 @@ supergit show <commit> board.kicad_pcb > old.kicad_pcb    # an old version, as a
 ```
 
 A commit takes every file in the folder except KiCad's own lock, backup and cache files.
+
+On Windows, save an old version with `cmd /c "supergit show <commit> board.kicad_pcb > old.kicad_pcb"`:
+PowerShell's own `>` writes the file in a text format KiCad cannot open.
 
 ### With a team
 
