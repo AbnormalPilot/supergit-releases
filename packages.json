@@ -19,12 +19,12 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
+          "version": "0.1.2",
           "status": "stable",
           "kicad_version": "9.0",
           "runtime": "ipc",
-          "download_url": "https://github.com/AbnormalPilot/supergit-releases/releases/download/v0.1.1/supergit-kicad-0.1.1.zip",
-          "download_sha256": "7fdc7d40ae6403d58f8aceca4b905fc8390d2f6363f22ed70d497a096ddbc1a9",
+          "download_url": "https://github.com/AbnormalPilot/supergit-releases/releases/download/v0.1.2/supergit-kicad-0.1.2.zip",
+          "download_sha256": "c4e93c842cff20322ae9e94bafbc55c86eb407fa6bb582abbe2e91d9622d5ffd",
           "download_size": 85734,
           "install_size": 80478
         }

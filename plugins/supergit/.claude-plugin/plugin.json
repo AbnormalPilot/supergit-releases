@@ -1,7 +1,7 @@
 {
   "name": "supergit",
   "displayName": "supergit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Version control for PCB designs: commit, diff, check, merge and review KiCad, EasyEDA and Altium boards by part, net and track.",
   "author": {
     "name": "supergit",
