@@ -23,7 +23,13 @@ irm https://raw.githubusercontent.com/AbnormalPilot/supergit-releases/main/insta
 
 Both check the download's SHA-256, install `supergit` (to `~/.local/bin`, or
 `%LOCALAPPDATA%\Programs\supergit` on Windows), and install the KiCad plugin into every KiCad 9 or
-newer they find. Run them again to update.
+newer they find.
+
+**To update**, run the same line again, then restart KiCad: it replaces the command line and the
+plugin and keeps your projects and sign-in. If you installed the plugin from KiCad's Plugin and
+Content Manager, update it there too. If `supergit --version` still shows the old version, another
+copy comes first on your PATH (`where.exe supergit` on Windows, `which -a supergit` elsewhere):
+delete it.
 
 Prefer to download by hand? Take the file for your computer from
 [the latest release](../../releases/latest). On macOS, a file downloaded in a browser is quarantined;
@@ -47,6 +53,12 @@ The installer puts the plugin in place. Then in KiCad:
 
 From KiCad 11 the same buttons are in the schematic editor too. KiCad 10 lets plugins add buttons
 only to the PCB editor, but Commit includes the schematic and Check runs ERC on it.
+
+On Windows, KiCad's Python cannot draw the plugin's own windows, so there **Terminal** opens a
+Command Prompt in the project's folder (save in KiCad before a commit; the board reloads when you
+close it), and **History** opens the file's timeline on the website (push the project first).
+If the buttons only flash a black window and do nothing, you have v0.1.0: run the installer again
+and restart KiCad.
 
 The plugin is also in KiCad's Plugin and Content Manager format. To install and update it from
 there instead: **Plugin and Content Manager > Manage...**, add the repository
@@ -190,6 +202,11 @@ command and reloads it if a pull or switch changed it. For anything else (`cd`, 
 board, schematic and 3D view of each file at any version, a picture of what each commit changed,
 design checks with every problem marked, reviews, issues and releases. Repositories are public or
 private (only you and your collaborators); change it under **Settings**.
+
+To put a project on the website: sign up, run `supergit login https://app.supergit.io` once, then
+in the project's folder either `supergit repo create my-board` (makes it and connects it), or, for
+a repository made with **New repository** on the website, `supergit remote origin
+https://app.supergit.io/<you>/my-board`. Then `supergit push` (or the **Sync** button).
 
 ## Feedback
 
