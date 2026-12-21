@@ -66,6 +66,19 @@ there instead: **Plugin and Content Manager > Manage...**, add the repository
 **supergit**. It still needs the command line from the step above. Use one way or the other: both
 at once show every button twice.
 
+## In EasyEDA Pro
+
+Download `supergit-easyeda-v<version>.eext` from the latest release. In EasyEDA Pro (browser or desktop),
+signed in to EasyEDA, open **Advanced > Extensions Manager**, click **Import** and pick the file. Then, on the
+**Installed** tab, click supergit, open **Config** and tick **Allow interactive with external** (and **Show at
+header menu** for a supergit menu in the top bar; otherwise it is under **Advanced**).
+
+Then open a project and use the **supergit** menu: **Sign in**, **Link to a repository** (pick one of your
+repositories or make a new one, then the branch), then **Commit**. **What changed** shows what a commit
+would change, in a window inside EasyEDA. **History** opens the website. The extension only
+reads your project: it never changes it. Your history shows on the website, with changes listed by
+component and net.
+
 ## In Claude Code and Codex
 
 The official supergit plugin lets an AI agent commit, diff, check, merge and review boards by part,
@@ -193,8 +206,13 @@ command and reloads it if a pull or switch changed it. For anything else (`cd`, 
 | push refused, not a fast-forward | Someone pushed first: `supergit pull`, then `supergit push`. |
 | merge stopped with conflicts | Nothing was changed. Each conflict names the part or net; fix it in KiCad, commit, merge again. |
 | the 3D view shows the board without parts | The parts' 3D models are not in the repository: commit the project's model folder (often `lib/3d-models`) too. |
+| a KiCad button did nothing, or `KiCad is busy` | Press Esc in the editor to end the tool in use, then press the button again. If it still fails, send us the log (below). |
 
 `supergit --help` lists every command, and `supergit <command> --help` explains one.
+
+The KiCad buttons keep a log of what they did: `~/.config/supergit/logs/kicad-plugin.log` on macOS and
+Linux, `%APPDATA%\supergit\logs\kicad-plugin.log` on Windows. Attach it (with **Report** on the website) when a
+button did not work.
 
 ## On the website
 
@@ -210,8 +228,10 @@ https://app.supergit.io/<you>/my-board`. Then `supergit push` (or the **Sync** b
 
 ## Feedback
 
-This is a beta. Report anything that is wrong, confusing or slow in [Issues](../../issues): what
-you did, what you expected, what happened, and `supergit --version`. A screenshot helps.
+This is a beta. Report anything that is wrong, confusing or slow with **Report** at the top of
+[app.supergit.io](https://app.supergit.io) (signed in): a problem, a suggestion or a feature you need. Say what
+you did, what you expected, what happened, and `supergit --version`. Paste or attach screenshots, and for a KiCad
+button its log (above). We email you when it is done, so add your email under **Email address** in the account menu.
 
 ## Licence
 
