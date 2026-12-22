@@ -196,6 +196,9 @@ supergit remote mine https://app.supergit.io/you/my-board    # on one line
 supergit push mine
 ```
 
+A remote with a wrong address can be fixed: `supergit remote mine <address> --replace`, or deleted:
+`supergit remote mine --remove`.
+
 Or ask the owner to add you under the repository's **Settings > Collaborators**.
 
 ### The Terminal button in KiCad
