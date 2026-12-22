@@ -9,8 +9,8 @@
   },
   "packages": {
     "url": "https://raw.githubusercontent.com/AbnormalPilot/supergit-releases/main/packages.json",
-    "sha256": "123c7aa285efe911654a0c516b223a318cd442476e776f3994d0f30e5da74f65",
-    "update_timestamp": 1797864149,
-    "update_time_utc": "2026-12-21 14:42:29"
+    "sha256": "055d3f8e87d4d08aa783e1187c4ff27be9547f6f22701849c2d1df0c4519b426",
+    "update_timestamp": 1797943769,
+    "update_time_utc": "2026-12-22 12:49:29"
   }
 }

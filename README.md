@@ -40,7 +40,7 @@ clear it with `xattr -d com.apple.quarantine supergit`.
 The installer puts the plugin in place. Then in KiCad:
 
 1. **Preferences > Preferences > Plugins**: tick **Enable IPC API server**.
-2. Restart the PCB editor. Six buttons appear on its toolbar:
+2. Restart the PCB editor. Eight buttons appear on its toolbar:
 
 | Button | What it does |
 |---|---|
@@ -50,6 +50,15 @@ The installer puts the plugin in place. Then in KiCad:
 | **Sync** | Pulls your team's changes, then pushes yours. |
 | **History** | A timeline of every committed version: drag along it to see the board as it was. Your work is put back when you close it. |
 | **Terminal** | A small window for typing supergit commands, run in the project's folder (see below). |
+| **Pull** | Brings in your team's commits on this branch and reloads the board. A conflict changes nothing and names the parts. |
+| **Push** | Sends your commits to the website. It tells you when you have edits you have not committed yet. |
+
+Branches are in **Tools > External Plugins**: **New branch** (made at your last commit, and you switch to it),
+**Switch branch** (the board shows that branch's version) and **Merge** (brings another branch into this one). They
+list your branches when they ask for a name. Commit your edits first: supergit will not switch or merge over them.
+
+When a button goes wrong, **Tools > External Plugins > supergit: Send log** asks for one line about it and sends
+the buttons' log to the supergit team (you need to have run `supergit login` once). You get an email when it is fixed.
 
 From KiCad 11 the same buttons are in the schematic editor too. KiCad 10 lets plugins add buttons
 only to the PCB editor, but Commit includes the schematic and Check runs ERC on it.
