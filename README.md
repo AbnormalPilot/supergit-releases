@@ -44,7 +44,7 @@ The installer puts the plugin in place. Then in KiCad:
 
 | Button | What it does |
 |---|---|
-| **Commit** | Saves a version of the whole project (board, schematic, everything in the folder) with a message. The first time, it offers to start a repository. |
+| **Commit** | Saves a version of the whole project (board, schematic, everything in the folder) with a message. The first time, it offers to start a repository. When a teammate saved a newer version, it says so and offers to pull it; **What changed** does too. |
 | **Check** | Looks for shorts, unconnected track ends and duplicate references, and runs KiCad's DRC on the board and ERC on the schematic. Tracks with problems are selected. |
 | **What changed** | Lists what changed since the last commit, part by part, and opens a picture of it. |
 | **Sync** | Pulls your team's changes, then pushes yours. |
@@ -175,6 +175,9 @@ supergit pull                               # their changes, merged into yours
   would break a connection stops and lists the conflicts instead.
 - **Locks** stop two people editing the same board at once: `supergit lock board.kicad_pcb`,
   `supergit locks`, `supergit unlock board.kicad_pcb`.
+- **Reviews** let someone check a change before it reaches `main`: push it on a branch, then open a review on
+  the website. The owner can make this the only way in, under Settings > Reviews: then nobody can push
+  to `main`, and a review needs another person's approval before it can be merged.
 - **Tags** name a version, e.g. the one sent to the fab: `supergit tag rev-A`.
 - **Issues** like GitHub's: `supergit issue create -t "C1 overlaps R15"`, `supergit issue list`,
   `supergit issue comment 3 -b "Fixed in rev-B"`, `supergit issue close 3`.
@@ -237,6 +240,16 @@ To put a project on the website: sign up, run `supergit login https://app.superg
 in the project's folder either `supergit repo create my-board` (makes it and connects it), or, for
 a repository made with **New repository** on the website, `supergit remote origin
 https://app.supergit.io/<you>/my-board`. Then `supergit push` (or the **Sync** button).
+
+Already on GitHub? Paste the address of a public repository under **New repository** and its default
+branch comes over with its history (only the latest version when that is longer than 2,000 commits).
+
+The **Parts** tab next to the board lists every part with its quantity, value, places and footprint, and
+downloads as a CSV. It works for KiCad and EasyEDA Pro boards.
+
+To order a KiCad board, open its file and press **Manufacturing files**: a ZIP with Gerbers, drill
+files, part positions, the parts list and the schematic as a PDF, for the version shown. Look through
+the Gerbers before you order.
 
 ## Feedback
 
